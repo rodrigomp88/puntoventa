@@ -1,0 +1,124 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins&family=Triodion&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Kanit&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .table-responsive-stack {
+    @media screen and (max-width: 767px) {
+      & {
+        @apply bg-transparent;
+      }
+      & thead {
+        @apply hidden;
+      }
+      & tbody {
+        @apply bg-transparent;
+      }
+      & tr {
+        @apply block mb-6 border rounded-lg overflow-hidden shadow-lg bg-white dark:bg-gray-800;
+      }
+      & td {
+        @apply block text-right p-3 border-b;
+        &[data-label="Imagen"] {
+          @apply text-center py-2;
+        }
+        &[data-label="Acciones"] {
+          @apply text-center py-2 border-b-0;
+        }
+      }
+      & td:last-child {
+        @apply border-b-0;
+      }
+      & td::before {
+        content: attr(data-label);
+        @apply float-left font-semibold text-left pr-4 dark:text-gray-300;
+      }
+      & td[data-label="Imagen"]::before,
+      & td[data-label="Acciones"]::before {
+        @apply hidden;
+      }
+      & td[data-label="Imagen"] > *,
+      & td[data-label="Acciones"] > * {
+        @apply inline-block;
+      }
+    }
+  }
+
+  .dark {
+    @apply bg-gray-800 text-gray-50;
+  }
+
+  .light {
+    @apply bg-white text-gray-800;
+  }
+
+  .input {
+    @apply mt-1 focus:ring-lime-500 focus:border-lime-500 block w-full shadow-sm text-black border-2 rounded-md p-2;
+  }
+
+  .input-form {
+    @apply block w-full px-3 py-2 rounded-md shadow-sm 
+           focus:outline-none focus:ring-lime-500 focus:border-lime-500 
+           sm:text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm 
+           text-sm font-medium text-white bg-lime-600 hover:bg-lime-700 
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-lime-500
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-md shadow-sm 
+           text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-lime-500 
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+}
+
+.poppins-regular {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+p {
+  font-family: "Kanit", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+h1 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 dark:bg-gray-600 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500 dark:bg-gray-500;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: theme("colors.gray.400") theme("colors.gray.100");
+}
+
+@media (prefers-color-scheme: dark) {
+  * {
+    scrollbar-color: theme("colors.gray.600") theme("colors.gray.800");
+  }
+}

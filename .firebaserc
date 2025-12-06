@@ -1,0 +1,16 @@
+{
+  "projects": {
+    "sabinnabis": "sebi-1ac07",
+    "default": "sebi-1ac07"
+  },
+  "targets": {
+    "sebi-1ac07": {
+      "hosting": {
+        "admin": [
+          "sabinnabisgrowshop-admin"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
